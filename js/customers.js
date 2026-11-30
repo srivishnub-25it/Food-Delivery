@@ -84,7 +84,7 @@ DP.customers = (() => {
                       <td style="max-width:210px;">${DP.utils.escapeHTML(c.address)}</td>
                       <td><span class="badge badge-neutral">${DP.utils.escapeHTML(c.preferences || 'Standard')}</span></td>
                       <td class="font-semibold">${m.totalOrders}</td>
-                      <td class="font-bold" style="color:var(--primary);">${DP.utils.formatCurrency(m.totalSpent)}</td>
+                      <td class="font-bold" style="color:var(--primary-ink);">${DP.utils.formatCurrency(m.totalSpent)}</td>
                       <td class="text-right" style="white-space:nowrap;">
                         <button type="button" class="btn-icon" title="View Profile &amp; History" data-view-cust="${c.id}">
                           <i data-lucide="eye" style="width:15px;height:15px;"></i>
@@ -173,7 +173,7 @@ DP.customers = (() => {
           </div>
           <div class="stat-card" style="padding:12px;">
             <div class="text-xs text-muted">Total Spending</div>
-            <div class="stat-value" style="font-size:1.3rem;color:var(--primary);">${DP.utils.formatCurrency(m.totalSpent)}</div>
+            <div class="stat-value" style="font-size:1.3rem;color:var(--primary-ink);">${DP.utils.formatCurrency(m.totalSpent)}</div>
           </div>
           <div class="stat-card" style="padding:12px;grid-column:span 2;">
             <div class="text-xs text-muted">Preferences</div>

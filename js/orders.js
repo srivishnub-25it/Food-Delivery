@@ -350,7 +350,7 @@ DP.orders = (() => {
           <div class="font-semibold">${DP.utils.escapeHTML(o.items)}</div>
           <div class="flex justify-between items-center mt-3" style="border-top:1px solid var(--border-light);padding-top:10px;">
             <span class="text-sm text-muted">Payment: <strong>${DP.utils.escapeHTML(o.paymentMethod)}</strong></span>
-            <span class="text-sm font-bold" style="color:var(--primary);font-size:1.1rem;">Total: ${DP.utils.formatCurrency(o.amount)}</span>
+            <span class="text-sm font-bold" style="color:var(--primary-ink);font-size:1.1rem;">Total: ${DP.utils.formatCurrency(o.amount)}</span>
           </div>
         </div>
       `,

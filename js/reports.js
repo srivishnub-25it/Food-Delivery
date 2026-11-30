@@ -72,7 +72,7 @@ DP.reports = (() => {
       <!-- Summary KPIs -->
       <div class="stats-grid stats-grid-4 mb-4">
         <div class="stat-card">
-          <div class="stat-value" style="color:var(--primary);">${DP.utils.formatCurrency(totalRevenue)}</div>
+          <div class="stat-value" style="color:var(--primary-ink);">${DP.utils.formatCurrency(totalRevenue)}</div>
           <div class="stat-label">Total Revenue (Valid Orders)</div>
         </div>
         <div class="stat-card">
@@ -249,9 +249,10 @@ DP.reports = (() => {
 
   function initReportCharts(state, restRows, partnerRows, methodSummary, currentRevenue) {
     if (typeof window.Chart === 'undefined') return;
-    const isDark = DP.utils.getTheme() === 'dark';
-    const textColor = isDark ? '#94A3B8' : '#64748B';
-    const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(100, 116, 139, 0.12)';
+    const theme = getComputedStyle(document.documentElement);
+    const textColor = theme.getPropertyValue('--text-secondary').trim();
+    const gridColor = theme.getPropertyValue('--border-color').trim();
+    const orange = theme.getPropertyValue('--primary').trim();
 
     const now = new Date();
     const monthLabels = [];
@@ -276,8 +277,8 @@ DP.reports = (() => {
         datasets: [{
           label: 'Revenue (₹)',
           data: monthlyVals,
-          borderColor: '#F97316',
-          backgroundColor: 'rgba(249, 115, 22, 0.16)',
+          borderColor: theme.getPropertyValue('--primary-hover').trim(),
+          backgroundColor: theme.getPropertyValue('--primary-soft').trim(),
           fill: true,
           tension: 0.35
         }]
@@ -300,7 +301,7 @@ DP.reports = (() => {
         datasets: [{
           label: 'Revenue (₹)',
           data: restRows.map(r => r.revenue),
-          backgroundColor: ['#F97316', '#EA580C', '#FB923C', '#2563EB', '#16A34A', '#7C3AED'],
+          backgroundColor: orange,
           borderRadius: 6
         }]
       },
@@ -322,7 +323,7 @@ DP.reports = (() => {
         datasets: [{
           label: 'Completed Deliveries',
           data: partnerRows.map(p => p.completed),
-          backgroundColor: '#16A34A',
+          backgroundColor: orange,
           borderRadius: 6
         }]
       },
@@ -344,8 +345,9 @@ DP.reports = (() => {
         labels: methodSummary.map(m => m.method),
         datasets: [{
           data: methodSummary.map(m => m.total),
-          backgroundColor: ['#F97316', '#2563EB', '#16A34A', '#7C3AED', '#EAB308'],
-          borderWidth: 0
+          backgroundColor: ['#7C2D12', '#C2410C', orange, '#FDBA74', theme.getPropertyValue('--primary-light').trim()],
+          borderColor: theme.getPropertyValue('--bg-surface').trim(),
+          borderWidth: 2
         }]
       },
       options: {

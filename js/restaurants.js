@@ -86,7 +86,7 @@ DP.restaurants = (() => {
 
                 <div class="flex-col gap-2 mt-3 text-xs text-muted">
                   <div class="flex items-center gap-2">
-                    <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--primary);flex-shrink:0;"></i>
+                    <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--primary-ink);flex-shrink:0;"></i>
                     <span>${DP.utils.escapeHTML(r.location)}</span>
                   </div>
                   <div class="flex items-center gap-2">
@@ -238,7 +238,7 @@ DP.restaurants = (() => {
           ${(r.menu || []).map(m => `
             <div class="flex items-center justify-between stat-card" style="padding:10px 14px;">
               <span class="font-semibold text-sm">${DP.utils.escapeHTML(m.name)}</span>
-              <span class="font-bold text-sm" style="color:var(--primary);">${DP.utils.formatCurrency(m.price)}</span>
+              <span class="font-bold text-sm" style="color:var(--primary-ink);">${DP.utils.formatCurrency(m.price)}</span>
             </div>
           `).join('') || '<p class="text-xs text-muted">No menu items listed.</p>'}
         </div>

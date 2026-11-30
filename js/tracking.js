@@ -138,7 +138,7 @@ DP.tracking = (() => {
             <div class="stats-grid stats-grid-4 mb-4">
               <div class="stat-card">
                 <div class="text-xs text-muted">Estimated Delivery Time</div>
-                <div class="stat-value" style="font-size:1.3rem;color:var(--primary);">
+                <div class="stat-value" style="font-size:1.3rem;color:var(--primary-ink);">
                   ${order.status === 'Delivered' ? 'Delivered' : order.status === 'Cancelled' ? 'Cancelled' : `${order.etaMinutes || 18} mins`}
                 </div>
               </div>

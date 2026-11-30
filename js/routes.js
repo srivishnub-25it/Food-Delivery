@@ -150,9 +150,9 @@ DP.routes = (() => {
                 <div class="font-bold mt-1" style="font-size:1.25rem;">${unoptimizedDist.toFixed(2)} km</div>
                 <div class="text-xs text-muted">Est. ${estUnoptMins} mins</div>
               </div>
-              <div class="stat-card" style="padding:14px;border-color:var(--primary-light);background:var(--primary-soft);">
-                <div class="text-xs font-semibold" style="color:var(--primary-hover);">Recommended Optimized</div>
-                <div class="font-bold mt-1" style="font-size:1.25rem;color:var(--primary);">${optimizedDist.toFixed(2)} km</div>
+              <div class="stat-card" style="padding:14px;background:var(--primary-tint);">
+                <div class="text-xs font-semibold" style="color:var(--primary-ink);">Recommended Optimized</div>
+                <div class="font-bold mt-1" style="font-size:1.25rem;color:var(--primary-ink);">${optimizedDist.toFixed(2)} km</div>
                 <div class="text-xs" style="color:var(--success);font-weight:600;">
                   Est. ${estOptMins} mins (Saved ${savedKm.toFixed(2)} km / ${savedPct}%)
                 </div>
@@ -181,7 +181,7 @@ DP.routes = (() => {
             <h3 class="card-title">Simulated City Grid Map</h3>
             <div class="flex gap-3 text-xs">
               <span style="color:var(--text-muted);">--- Original</span>
-              <span style="color:var(--primary);font-weight:600;">— Optimized</span>
+              <span style="color:var(--primary-ink);font-weight:600;">— Optimized</span>
             </div>
           </div>
           <div class="card-body">
@@ -245,20 +245,20 @@ DP.routes = (() => {
         `).join('')}
 
         <!-- Unoptimized Dashed Route -->
-        ${rawStops.length ? `<polyline points="${rawPoints}" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5" />` : ''}
+        ${rawStops.length ? `<polyline points="${rawPoints}" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6 5" />` : ''}
 
         <!-- Optimized Solid Orange Route -->
-        ${optStops.length ? `<polyline points="${optPoints}" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+        ${optStops.length ? `<polyline points="${optPoints}" fill="none" stroke="var(--primary-hover)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
 
         <!-- Restaurant Origin Marker -->
-        <circle cx="${scaleX(origin.x)}" cy="${scaleY(origin.y)}" r="12" fill="#1E293B" stroke="#FFFFFF" stroke-width="2.5" />
-        <text x="${scaleX(origin.x)}" y="${scaleY(origin.y) + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">R</text>
+        <circle cx="${scaleX(origin.x)}" cy="${scaleY(origin.y)}" r="12" fill="var(--text-main)" stroke="var(--bg-surface)" stroke-width="2.5" />
+        <text x="${scaleX(origin.x)}" y="${scaleY(origin.y) + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--bg-surface)">R</text>
         <text x="${scaleX(origin.x)}" y="${scaleY(origin.y) - 16}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-main)">${DP.utils.escapeHTML(origin.label)}</text>
 
         <!-- Optimized Stops -->
         ${optStops.map((s, idx) => `
-          <circle cx="${scaleX(s.x)}" cy="${scaleY(s.y)}" r="11" fill="#F97316" stroke="#FFFFFF" stroke-width="2" />
-          <text x="${scaleX(s.x)}" y="${scaleY(s.y) + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">${idx + 1}</text>
+          <circle cx="${scaleX(s.x)}" cy="${scaleY(s.y)}" r="11" fill="var(--primary)" stroke="var(--bg-surface)" stroke-width="2" />
+          <text x="${scaleX(s.x)}" y="${scaleY(s.y) + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary)">${idx + 1}</text>
           <text x="${scaleX(s.x)}" y="${scaleY(s.y) + 22}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-main)">${DP.utils.escapeHTML(s.label.split(' ')[0])}</text>
         `).join('')}
       </svg>
