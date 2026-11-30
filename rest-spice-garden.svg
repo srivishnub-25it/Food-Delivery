@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#FED7AA" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#bg)"/>
+  <circle cx="200" cy="110" r="110" fill="url(#glow)"/>
+  <circle cx="50" cy="40" r="30" fill="#FFFFFF" opacity="0.08"/>
+  <circle cx="350" cy="200" r="45" fill="#FFFFFF" opacity="0.08"/>
+  <!-- Copper Handi Bowl -->
+  <ellipse cx="200" cy="155" rx="76" ry="22" fill="#7C2D12"/>
+  <path d="M124 125 Q124 175 200 175 Q276 175 276 125 Z" fill="#C2410C"/>
+  <ellipse cx="200" cy="125" rx="76" ry="22" fill="#FFF7ED"/>
+  <ellipse cx="200" cy="125" rx="66" ry="16" fill="#F59E0B"/>
+  <!-- Paneer cubes & garnish -->
+  <rect x="165" y="114" width="16" height="12" rx="3" fill="#FEF3C7" transform="rotate(-12 173 120)"/>
+  <rect x="195" y="118" width="16" height="12" rx="3" fill="#FEF3C7" transform="rotate(8 203 124)"/>
+  <rect x="220" y="112" width="15" height="12" rx="3" fill="#FEF3C7" transform="rotate(15 227 118)"/>
+  <circle cx="188" cy="116" r="4" fill="#16A34A"/>
+  <circle cx="212" cy="126" r="3.5" fill="#16A34A"/>
+  <!-- Steam -->
+  <path d="M175 95 Q168 80 178 68" stroke="#FFF7ED" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>
+  <path d="M200 90 Q193 74 203 60" stroke="#FFF7ED" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <path d="M225 95 Q218 80 228 68" stroke="#FFF7ED" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>
+  <text x="200" y="212" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFF7ED" letter-spacing="1.5">SPICE GARDEN • NORTH INDIAN</text>
+</svg>

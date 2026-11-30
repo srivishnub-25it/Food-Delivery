@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C2D12"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#bg6)"/>
+  <circle cx="200" cy="115" r="85" fill="#FDE68A" opacity="0.16"/>
+  <!-- Biryani Pot -->
+  <path d="M135 125 Q135 178 200 178 Q265 178 265 125 Z" fill="#F8FAFC"/>
+  <ellipse cx="200" cy="125" rx="65" ry="18" fill="#FDE68A"/>
+  <!-- Saffron Rice mound -->
+  <path d="M145 124 Q200 72 255 124 Z" fill="#F59E0B"/>
+  <path d="M160 120 Q200 86 240 120 Z" fill="#FEF3C7" opacity="0.7"/>
+  <!-- Garnish -->
+  <circle cx="190" cy="106" r="4" fill="#16A34A"/>
+  <circle cx="212" cy="112" r="4" fill="#16A34A"/>
+  <circle cx="202" cy="96" r="4" fill="#78350F"/>
+  <!-- Crown icon -->
+  <polygon points="184,74 190,58 200,68 210,58 216,74" fill="#FACC15"/>
+  <text x="200" y="214" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#FEF3C7" letter-spacing="1.5">ROYAL BIRYANI • HYDERABADI DUM</text>
+</svg>

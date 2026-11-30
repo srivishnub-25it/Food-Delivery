@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | DeliveryPro – Food Delivery Management Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Hero -->
+    <section class="auth-hero">
+      <div class="brand-logo" style="color:#FFFFFF;position:relative;z-index:1;">
+        <div class="brand-mark"><i data-lucide="utensils-crossed" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text">Delivery<span>Pro</span></div>
+      </div>
+
+      <div class="auth-hero-content">
+        <span class="badge badge-primary" style="background:rgba(249,115,22,0.2);color:#FED7AA;margin-bottom:14px;">
+          Unified Food Delivery SaaS
+        </span>
+        <h1>Manage Orders, Kitchens &amp; Fleet in One Place.</h1>
+        <p>
+          Connect Customers, Restaurants, Delivery Partners, and Administrators with real-time order workflows, simulated route optimization, and insightful analytics.
+        </p>
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon"><i data-lucide="bar-chart-3" style="width:18px;height:18px;"></i></div>
+            <div>
+              <h4>Live Analytics &amp; Reports</h4>
+              <span>Interactive Chart.js revenue &amp; order insights with CSV &amp; PDF exports.</span>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon"><i data-lucide="route" style="width:18px;height:18px;"></i></div>
+            <div>
+              <h4>Smart Dispatch &amp; Route Simulator</h4>
+              <span>Automated partner availability tracking and distance-saving delivery sequences.</span>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></div>
+            <div>
+              <h4>Role-Based Workspace</h4>
+              <span>Tailored dashboards for Admin, Restaurant Manager, Delivery Partner &amp; Customer.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs" style="color:#94A3B8;position:relative;z-index:1;">
+        DeliveryPro Portfolio Edition • 100% Frontend Simulation (LocalStorage)
+      </div>
+    </section>
+
+    <!-- Right Login Form -->
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="flex items-center justify-between mb-3">
+            <div class="brand-logo">
+              <div class="brand-mark"><i data-lucide="utensils-crossed" style="width:18px;height:18px;"></i></div>
+              <div class="brand-text">Delivery<span>Pro</span></div>
+            </div>
+            <button type="button" id="authThemeToggle" class="btn-icon" title="Toggle Dark/Light Mode" onclick="DP.utils.toggleTheme()">
+              <i data-lucide="moon" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <h2>Welcome back</h2>
+          <p>Sign in with your account or pick a one-click demo role below.</p>
+        </div>
+
+        <div id="loginAlert" class="auth-alert hidden" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginRole">Select Role <span class="required">*</span></label>
+            <select id="loginRole" class="form-control">
+              <option value="Admin">Admin</option>
+              <option value="Restaurant Manager">Restaurant Manager</option>
+              <option value="Delivery Partner">Delivery Partner</option>
+              <option value="Customer">Customer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <i data-lucide="mail" class="input-icon"></i>
+              <input type="email" id="loginEmail" class="form-control" placeholder="admin@deliverypro.in" required />
+            </div>
+            <div id="loginEmailErr" class="form-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+              <button type="button" id="toggleLoginPassword" class="input-action" aria-label="Show or hide password">
+                <i data-lucide="eye" style="width:17px;height:17px;"></i>
+              </button>
+            </div>
+            <div id="loginPassErr" class="form-error"></div>
+          </div>
+
+          <div class="flex items-center justify-between mb-4">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>Remember me</span>
+            </label>
+            <span class="text-xs text-muted">Simulated local auth</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full btn-lg">
+            <i data-lucide="log-in"></i>
+            <span>Sign In to Dashboard</span>
+          </button>
+        </form>
+
+        <!-- One-Click Demo Login Credentials -->
+        <div class="demo-credentials-box">
+          <div class="demo-credentials-title">
+            <i data-lucide="sparkles" style="width:14px;height:14px;color:var(--primary);"></i>
+            <span>One-Click Demo Credentials</span>
+          </div>
+          <div class="demo-role-grid">
+            <button type="button" class="demo-role-btn" data-demo-role="Admin">
+              <strong>Admin</strong>
+              <span>admin@deliverypro.in • Admin@123</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-demo-role="Restaurant Manager">
+              <strong>Restaurant Manager</strong>
+              <span>manager@spicegarden.in • Manager@123</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-demo-role="Delivery Partner">
+              <strong>Delivery Partner</strong>
+              <span>rahul@deliverypro.in • Partner@123</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-demo-role="Customer">
+              <strong>Customer</strong>
+              <span>ananya@customer.in • Customer@123</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-center text-sm text-muted mt-4">
+          New to DeliveryPro? <a href="register.html" class="font-semibold">Create an account</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      DP.auth.initLoginPage();
+    });
+  </script>
+</body>
+</html>

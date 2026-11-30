@@ -1,0 +1,134 @@
+/* ==========================================================================
+   DeliveryPro - Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1360px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .charts-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-grid-3 > :last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 1080px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dashboard-bottom-grid,
+  .charts-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+  .auth-hero {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .topbar-brand-mobile {
+    display: inline-flex;
+  }
+
+  .topbar-date {
+    display: none;
+  }
+
+  .stats-grid,
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .charts-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .charts-grid-3 > :last-child {
+    grid-column: span 1;
+  }
+
+  .tracking-stepper {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tracking-step {
+    flex-direction: row;
+    text-align: left;
+    gap: 14px;
+  }
+
+  .tracking-step::before {
+    display: none;
+  }
+
+  .step-circle {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0 14px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .global-search-wrap {
+    display: none;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid,
+  .stats-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-trigger .profile-info-text {
+    display: none;
+  }
+
+  .dropdown-menu.notifications-menu {
+    width: calc(100vw - 28px);
+    right: -46px;
+  }
+}

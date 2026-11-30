@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#991B1B"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#bg4)"/>
+  <circle cx="200" cy="115" r="72" fill="#D97706"/>
+  <circle cx="200" cy="115" r="61" fill="#FACC15"/>
+  <!-- Slice lines -->
+  <line x1="200" y1="54" x2="200" y2="176" stroke="#B45309" stroke-width="2" opacity="0.45"/>
+  <line x1="139" y1="115" x2="261" y2="115" stroke="#B45309" stroke-width="2" opacity="0.45"/>
+  <line x1="157" y1="72" x2="243" y2="158" stroke="#B45309" stroke-width="2" opacity="0.45"/>
+  <line x1="243" y1="72" x2="157" y2="158" stroke="#B45309" stroke-width="2" opacity="0.45"/>
+  <!-- Toppings -->
+  <circle cx="176" cy="92" r="9" fill="#DC2626"/>
+  <circle cx="222" cy="94" r="9" fill="#DC2626"/>
+  <circle cx="172" cy="136" r="9" fill="#DC2626"/>
+  <circle cx="224" cy="134" r="9" fill="#DC2626"/>
+  <circle cx="200" cy="115" r="8" fill="#16A34A"/>
+  <ellipse cx="185" cy="112" rx="6" ry="4" fill="#FFFBEB"/>
+  <ellipse cx="215" cy="118" rx="6" ry="4" fill="#FFFBEB"/>
+  <text x="200" y="214" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#FEF2F2" letter-spacing="1.5">PIZZA PALACE • ARTISAN ITALIAN</text>
+</svg>

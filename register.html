@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | DeliveryPro – Food Delivery Management Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Hero -->
+    <section class="auth-hero">
+      <div class="brand-logo" style="color:#FFFFFF;position:relative;z-index:1;">
+        <div class="brand-mark"><i data-lucide="utensils-crossed" style="width:20px;height:20px;"></i></div>
+        <div class="brand-text">Delivery<span>Pro</span></div>
+      </div>
+
+      <div class="auth-hero-content">
+        <span class="badge badge-primary" style="background:rgba(249,115,22,0.2);color:#FED7AA;margin-bottom:14px;">
+          Join the Ecosystem
+        </span>
+        <h1>Create Your DeliveryPro Account.</h1>
+        <p>
+          Whether you manage orders as an Admin, run a restaurant kitchen, deliver across the city, or order your favourite meals, get started in seconds.
+        </p>
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon"><i data-lucide="store" style="width:18px;height:18px;"></i></div>
+            <div>
+              <h4>For Restaurants</h4>
+              <span>Showcase menus, update kitchen status, and track ratings.</span>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <div class="auth-feature-icon"><i data-lucide="bike" style="width:18px;height:18px;"></i></div>
+            <div>
+              <h4>For Delivery Partners</h4>
+              <span>Accept assigned orders, follow optimized routes, and log earnings.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs" style="color:#94A3B8;position:relative;z-index:1;">
+        All registrations persist locally in your browser via LocalStorage.
+      </div>
+    </section>
+
+    <!-- Right Registration Form -->
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="flex items-center justify-between mb-3">
+            <div class="brand-logo">
+              <div class="brand-mark"><i data-lucide="utensils-crossed" style="width:18px;height:18px;"></i></div>
+              <div class="brand-text">Delivery<span>Pro</span></div>
+            </div>
+            <button type="button" class="btn-icon" title="Toggle Dark/Light Mode" onclick="DP.utils.toggleTheme()">
+              <i data-lucide="moon" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <h2>Create Account</h2>
+          <p>Register a new simulated profile and choose your workspace role.</p>
+        </div>
+
+        <div id="registerAlert" class="auth-alert hidden" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="regName">Full Name <span class="required">*</span></label>
+              <input type="text" id="regName" class="form-control" placeholder="e.g. Priya Verma" required />
+              <div id="regNameErr" class="form-error"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regRole">Account Role <span class="required">*</span></label>
+              <select id="regRole" class="form-control">
+                <option value="Customer">Customer</option>
+                <option value="Restaurant Manager">Restaurant Manager</option>
+                <option value="Delivery Partner">Delivery Partner</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email Address <span class="required">*</span></label>
+              <input type="email" id="regEmail" class="form-control" placeholder="name@example.in" required />
+              <div id="regEmailErr" class="form-error"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPhone">Phone Number</label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password <span class="required">*</span></label>
+            <div class="input-with-icon">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" required />
+              <button type="button" id="toggleRegPassword" class="input-action" aria-label="Show or hide password">
+                <i data-lucide="eye" style="width:17px;height:17px;"></i>
+              </button>
+            </div>
+            <div class="strength-meter"><div id="strengthFill" class="strength-fill"></div></div>
+            <div class="flex justify-between">
+              <div id="regPassErr" class="form-error"></div>
+              <span id="strengthText" class="text-xs text-muted"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regConfirmPassword">Confirm Password <span class="required">*</span></label>
+            <input type="password" id="regConfirmPassword" class="form-control" placeholder="Re-enter password" required />
+            <div id="regConfirmErr" class="form-error"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full btn-lg mt-2">
+            <i data-lucide="user-plus"></i>
+            <span>Create Account</span>
+          </button>
+        </form>
+
+        <p class="text-center text-sm text-muted mt-4">
+          Already have an account? <a href="login.html" class="font-semibold">Sign in here</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      DP.auth.initRegisterPage();
+    });
+  </script>
+</body>
+</html>

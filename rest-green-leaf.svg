@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#bg5)"/>
+  <circle cx="80" cy="180" r="60" fill="#FFFFFF" opacity="0.06"/>
+  <!-- Salad / Thali Bowl -->
+  <path d="M125 115 Q125 175 200 175 Q275 175 275 115 Z" fill="#FFFFFF"/>
+  <ellipse cx="200" cy="115" rx="75" ry="20" fill="#ECFDF5"/>
+  <!-- Healthy veggies & paneer -->
+  <circle cx="170" cy="112" r="14" fill="#22C55E"/>
+  <circle cx="225" cy="110" r="15" fill="#16A34A"/>
+  <circle cx="198" cy="105" r="13" fill="#F97316"/>
+  <circle cx="186" cy="122" r="10" fill="#EAB308"/>
+  <circle cx="214" cy="121" r="10" fill="#EF4444"/>
+  <!-- Leaf emblem -->
+  <path d="M200 58 Q224 58 224 82 Q200 82 200 58 Z" fill="#A7F3D0"/>
+  <text x="200" y="214" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#ECFDF5" letter-spacing="1.5">GREEN LEAF • HEALTHY &amp; VEGAN</text>
+</svg>

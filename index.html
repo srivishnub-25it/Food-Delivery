@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeliveryPro – Food Delivery Management Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <!-- Application Modules -->
+  <script src="js/utils.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/orders.js" defer></script>
+  <script src="js/restaurants.js" defer></script>
+  <script src="js/delivery.js" defer></script>
+  <script src="js/tracking.js" defer></script>
+  <script src="js/routes.js" defer></script>
+  <script src="js/payments.js" defer></script>
+  <script src="js/customers.js" defer></script>
+  <script src="js/reviews.js" defer></script>
+  <script src="js/reports.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Sidebar Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand-logo" onclick="DP.app.navigate('dashboard'); return false;">
+          <div class="brand-mark">
+            <i data-lucide="utensils-crossed" style="width:19px;height:19px;"></i>
+          </div>
+          <div class="brand-text">Delivery<span>Pro</span></div>
+        </a>
+        <button type="button" id="closeSidebarBtn" class="btn-icon mobile-menu-btn" aria-label="Close sidebar">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <!-- Signed-in Role Summary -->
+      <div id="sidebarRolePill" class="sidebar-role-pill"></div>
+
+      <!-- Nav Links Rendered Dynamically by Role -->
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="btn-icon mobile-menu-btn" aria-label="Toggle sidebar">
+            <i data-lucide="menu" style="width:18px;height:18px;"></i>
+          </button>
+
+          <a href="#dashboard" class="brand-logo topbar-brand-mobile" onclick="DP.app.navigate('dashboard'); return false;">
+            <div class="brand-mark" style="width:32px;height:32px;">
+              <i data-lucide="utensils-crossed" style="width:16px;height:16px;"></i>
+            </div>
+            <div class="brand-text" style="font-size:1.05rem;">Delivery<span>Pro</span></div>
+          </a>
+
+          <!-- Global Search -->
+          <div class="global-search-wrap">
+            <i data-lucide="search" class="global-search-icon"></i>
+            <input type="search" id="globalSearchInput" class="global-search-input" placeholder="Search orders, restaurants, partners, customers..." autocomplete="off" />
+            <div id="globalSearchResults" class="global-search-results hidden"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Current Date -->
+          <div id="topbarDate" class="topbar-date" title="Current Date">
+            <i data-lucide="calendar" style="width:14px;height:14px;color:var(--primary);"></i>
+            <span id="topbarDateText"></span>
+          </div>
+
+          <!-- Dark/Light Mode Toggle -->
+          <button type="button" id="themeToggleBtn" class="btn-icon" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">
+            <i data-lucide="moon" style="width:17px;height:17px;"></i>
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div class="dropdown-wrap">
+            <button type="button" id="notifTriggerBtn" class="btn-icon icon-badge-btn" title="Notifications" aria-label="Notifications">
+              <i data-lucide="bell" style="width:17px;height:17px;"></i>
+              <span id="notifBadge" class="notification-dot hidden">0</span>
+            </button>
+            <div id="notifDropdown" class="dropdown-menu notifications-menu hidden">
+              <div class="dropdown-header">
+                <span>Notifications</span>
+                <div class="flex gap-2">
+                  <button type="button" id="markAllReadBtn" class="text-xs font-semibold" style="color:var(--primary);">Mark read</button>
+                  <button type="button" id="clearNotifBtn" class="text-xs text-muted">Clear</button>
+                </div>
+              </div>
+              <div id="notifList" class="dropdown-list"></div>
+            </div>
+          </div>
+
+          <!-- Profile Dropdown -->
+          <div class="dropdown-wrap">
+            <button type="button" id="profileTriggerBtn" class="profile-trigger" aria-label="User Profile Menu">
+              <div id="topbarAvatar" class="profile-avatar">AS</div>
+              <div class="profile-info-text text-left">
+                <div id="topbarUserName" class="text-xs font-semibold" style="line-height:1.2;">Admin</div>
+                <div id="topbarUserRole" class="text-xs text-muted" style="font-size:0.68rem;">Administrator</div>
+              </div>
+              <i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text-muted);"></i>
+            </button>
+
+            <div id="profileDropdown" class="dropdown-menu hidden">
+              <div class="dropdown-header" style="flex-direction:column;align-items:flex-start;gap:2px;">
+                <span id="dropUserName">User</span>
+                <span id="dropUserEmail" class="text-xs text-muted" style="font-weight:400;">email</span>
+              </div>
+              <button type="button" class="dropdown-item" onclick="DP.app.navigate('settings'); DP.app.closeAllDropdowns();">
+                <i data-lucide="settings" style="width:15px;height:15px;"></i>
+                <span>Profile &amp; Settings</span>
+              </button>
+              <button type="button" class="dropdown-item" onclick="DP.app.openRoleSwitcher(); DP.app.closeAllDropdowns();">
+                <i data-lucide="users" style="width:15px;height:15px;"></i>
+                <span>Switch Demo Role</span>
+              </button>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" style="color:var(--danger);" onclick="DP.auth.logout();">
+                <i data-lucide="log-out" style="width:15px;height:15px;"></i>
+                <span>Logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content View -->
+      <main id="appView" class="main-content" role="main"></main>
+    </div>
+  </div>
+
+  <!-- Live Chat Support Floating Widget -->
+  <button type="button" id="chatFab" class="chat-fab no-print" title="Live Chat Support" aria-label="Open Live Chat Support">
+    <i data-lucide="message-circle" style="width:24px;height:24px;"></i>
+  </button>
+
+  <section id="chatWidget" class="chat-widget hidden no-print" aria-label="Live Support Chat">
+    <div class="chat-header">
+      <div class="flex items-center gap-2">
+        <i data-lucide="headphones" style="width:18px;height:18px;"></i>
+        <div>
+          <div class="text-sm font-semibold">DeliveryPro Support</div>
+          <div class="text-xs" style="opacity:0.85;">Simulated Assistant • Online</div>
+        </div>
+      </div>
+      <button type="button" id="closeChatBtn" class="btn-ghost" style="color:#FFF;padding:4px;" aria-label="Close chat">
+        <i data-lucide="x" style="width:16px;height:16px;"></i>
+      </button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="chat-quick-replies">
+      <button type="button" class="chat-chip" data-chat-q="Track active orders">Track orders</button>
+      <button type="button" class="chat-chip" data-chat-q="How do refunds work?">Refund policy</button>
+      <button type="button" class="chat-chip" data-chat-q="Partner dispatch help">Dispatch help</button>
+    </div>
+    <form id="chatForm" class="chat-input-form">
+      <input type="text" id="chatInput" class="form-control" style="padding:7px 11px;font-size:0.82rem;" placeholder="Type your message..." required />
+      <button type="submit" class="btn btn-primary btn-sm" aria-label="Send message">
+        <i data-lucide="send" style="width:14px;height:14px;"></i>
+      </button>
+    </form>
+  </section>
+</body>
+</html>
