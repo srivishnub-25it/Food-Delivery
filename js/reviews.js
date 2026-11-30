@@ -53,7 +53,7 @@ DP.reviews = (() => {
           <div class="card-body">
             <div class="text-xs text-muted">Overall Average Rating</div>
             <div class="flex items-center gap-3 mt-2">
-              <div class="stat-value" style="font-size:2rem;color:var(--primary);">${overallAvg.toFixed(1)}</div>
+              <div class="stat-value" style="font-size:2rem;color:var(--primary-ink);">${overallAvg.toFixed(1)}</div>
               <div>
                 ${DP.utils.renderStars(overallAvg)}
                 <div class="text-xs text-muted mt-1">Based on ${state.reviews.length} reviews</div>

@@ -63,6 +63,14 @@
 
 ---
 
+## Android Preview
+
+Use **Download Android APK** on the deployed sign-in page to install DeliveryPro on Android 8.0 or later. The APK is built and signed during each Netlify deploy. It is for sideloading, not for distribution through Google Play. Android may ask you to allow installs from the browser you used to download it.
+
+The app bundles the site for offline use. Its account and demo data stay on the device and do not sync with the web version. Use the web version for file exports. Each deploy signs the preview APK with a new key, so installing a newer preview requires uninstalling the previous one, which also removes its local data.
+
+---
+
 ## Demo Login Credentials
 
 You can use the **One-Click Demo Buttons** on `login.html` or enter these credentials manually:

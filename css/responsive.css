@@ -123,6 +123,14 @@
     grid-template-columns: 1fr;
   }
 
+  .auth-panel {
+    padding: 24px 16px;
+  }
+
+  .auth-card {
+    padding: 24px;
+  }
+
   .profile-trigger .profile-info-text {
     display: none;
   }

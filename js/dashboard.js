@@ -214,7 +214,7 @@ DP.dashboard = (() => {
                     <td>${DP.utils.statusBadge(o.status)}</td>
                     <td>
                       <button type="button" class="btn btn-sm btn-ghost" onclick="DP.app.navigate('tracking', { orderId: '${DP.utils.escapeHTML(o.id)}' })" title="Track Order">
-                        <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--primary);"></i>
+                        <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--primary-ink);"></i>
                       </button>
                     </td>
                   </tr>
@@ -332,9 +332,10 @@ DP.dashboard = (() => {
   function initCharts(state) {
     if (typeof window.Chart === 'undefined') return;
 
-    const isDark = DP.utils.getTheme() === 'dark';
-    const textColor = isDark ? '#94A3B8' : '#64748B';
-    const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(100, 116, 139, 0.12)';
+    const theme = getComputedStyle(document.documentElement);
+    const textColor = theme.getPropertyValue('--text-secondary').trim();
+    const gridColor = theme.getPropertyValue('--border-color').trim();
+    const orange = theme.getPropertyValue('--primary').trim();
     const series = buildLast7DaysSeries(state.orders);
 
     // 1. Daily Orders Bar Chart
@@ -347,7 +348,7 @@ DP.dashboard = (() => {
           datasets: [{
             label: 'Orders',
             data: series.orderCounts,
-            backgroundColor: '#F97316',
+            backgroundColor: orange,
             borderRadius: 6,
             maxBarThickness: 32
           }]
@@ -374,12 +375,12 @@ DP.dashboard = (() => {
           datasets: [{
             label: 'Revenue (₹)',
             data: series.revenues,
-            borderColor: '#EA580C',
-            backgroundColor: 'rgba(249, 115, 22, 0.15)',
+            borderColor: theme.getPropertyValue('--primary-hover').trim(),
+            backgroundColor: theme.getPropertyValue('--primary-soft').trim(),
             borderWidth: 2.5,
             fill: true,
             tension: 0.35,
-            pointBackgroundColor: '#F97316',
+            pointBackgroundColor: orange,
             pointRadius: 4
           }]
         },

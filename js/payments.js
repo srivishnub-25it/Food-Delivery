@@ -235,7 +235,7 @@ DP.payments = (() => {
           <div class="flex justify-between"><span class="text-muted">Payment Method</span><strong>${DP.utils.escapeHTML(p.method)}</strong></div>
           <div class="flex justify-between"><span class="text-muted">Simulated Reference</span><span>${DP.utils.escapeHTML(p.reference)}</span></div>
           <div class="dropdown-divider"></div>
-          <div class="flex justify-between text-sm"><span>Amount</span><strong style="color:var(--primary);font-size:1.1rem;">${DP.utils.formatCurrency(p.amount)}</strong></div>
+          <div class="flex justify-between text-sm"><span>Amount</span><strong style="color:var(--primary-ink);font-size:1.1rem;">${DP.utils.formatCurrency(p.amount)}</strong></div>
         </div>
       `,
       footerHTML: `<button type="button" class="btn btn-primary" onclick="DP.utils.closeModal()">Done</button>`
